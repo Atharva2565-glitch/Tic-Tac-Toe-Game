@@ -1,14 +1,14 @@
 :root {
-  --bg-1: #0f172a;
-  --bg-2: #1e293b;
-  --card: rgba(15, 23, 42, 0.88);
-  --line: #334155;
+  --bg-1: #070707;
+  --bg-2: #171310;
+  --card: rgba(17, 17, 17, 0.92);
+  --line: #3a332c;
   --text: #f8fafc;
   --muted: #cbd5e1;
-  --accent: #22d3ee;
-  --accent-2: #3b82f6;
+  --accent: #f04b22;
+  --accent-2: #ff7a45;
   --danger: #ef4444;
-  --cell: #1f2937;
+  --cell: #171717;
 }
 
 * {
@@ -91,7 +91,15 @@ h1 {
 
 .cell:hover:enabled {
   transform: scale(1.03);
-  background: #2a364b;
+  background: #262019;
+}
+
+.cell.x {
+  color: var(--accent-2);
+}
+
+.cell.o {
+  color: #7dd3fc;
 }
 
 .cell:disabled {
@@ -99,7 +107,7 @@ h1 {
 }
 
 .cell.win {
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(16, 185, 129, 0.25));
+  background: linear-gradient(135deg, rgba(240, 75, 34, 0.38), rgba(255, 122, 69, 0.22));
   border-color: var(--accent);
 }
 
@@ -115,11 +123,16 @@ h1 {
 
 .btn.mode-btn {
   opacity: 0.88;
+  filter: brightness(0.72);
+}
+
+.btn.mode-btn.active {
+  filter: none;
 }
 
 .btn.mode-btn.active {
   opacity: 1;
-  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.4) inset;
+  box-shadow: 0 0 0 2px rgba(240, 75, 34, 0.45) inset;
 }
 
 .btn.danger {
@@ -129,7 +142,7 @@ h1 {
 
 .btn:focus-visible,
 .cell:focus-visible {
-  outline: 3px solid rgba(34, 211, 238, 0.75);
+  outline: 3px solid rgba(240, 75, 34, 0.8);
   outline-offset: 2px;
 }
 

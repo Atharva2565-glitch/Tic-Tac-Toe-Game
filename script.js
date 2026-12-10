@@ -32,6 +32,30 @@ const scores = {
   draw: 0
 };
 
+// Persist scores + mode in localStorage so a refresh keeps the tally
+const SCORE_KEY = "ticTacToeScoresV1";
+const MODE_KEY = "ticTacToeModeV1";
+
+function saveScores() {
+  try {
+    localStorage.setItem(SCORE_KEY, JSON.stringify(scores));
+    localStorage.setItem(MODE_KEY, mode);
+  } catch (e) { /* storage unavailable — scores still work in-memory */ }
+}
+
+function loadScores() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SCORE_KEY) || "null");
+    if (saved) {
+      scores.X = saved.X || 0;
+      scores.O = saved.O || 0;
+      scores.draw = saved.draw || 0;
+    }
+    const savedMode = localStorage.getItem(MODE_KEY);
+    if (savedMode === "ai" || savedMode === "pvp") mode = savedMode;
+  } catch (e) { /* fall back to defaults */ }
+}
+
 function updateStatus(text) {
   statusEl.textContent = text;
 }
@@ -68,6 +92,7 @@ function renderBoard() {
     }
 
     btn.textContent = value;
+    if (value) btn.classList.add(value.toLowerCase());
     btn.disabled = gameOver || value !== "" || isAiTurn;
     btn.setAttribute("aria-label", `Cell ${index + 1}`);
     btn.addEventListener("click", () => handleMove(index));
@@ -99,6 +124,7 @@ function endRound(winner, line) {
   }
 
   updateScore();
+  saveScores();
   renderBoard();
 }
 
@@ -229,12 +255,14 @@ function resetAll() {
   scores.O = 0;
   scores.draw = 0;
   updateScore();
+  saveScores();
   resetBoard();
 }
 
 function setMode(nextMode) {
   mode = nextMode;
   setActiveModeButton();
+  saveScores();
   resetBoard();
 }
 
@@ -243,6 +271,7 @@ aiBtn.addEventListener("click", () => setMode("ai"));
 newRoundBtn.addEventListener("click", resetBoard);
 resetAllBtn.addEventListener("click", resetAll);
 
+loadScores();
 updateScore();
 setActiveModeButton();
 renderBoard();
