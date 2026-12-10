@@ -11,10 +11,19 @@
 <body>
   <main class="app">
     <h1>Tic Tac Toe</h1>
+    <p class="subtitle">Classic · vs Computer · Ultimate — pick your battlefield.</p>
 
     <div class="mode" role="group" aria-label="Game mode">
-      <button id="pvpBtn" class="btn mode-btn active" type="button">Player vs Player</button>
-      <button id="aiBtn" class="btn mode-btn" type="button">Player vs Computer</button>
+      <button id="pvpBtn" class="btn mode-btn active" type="button">Classic · 2P</button>
+      <button id="aiBtn" class="btn mode-btn" type="button">Classic · vs AI</button>
+      <button id="ultBtn" class="btn mode-btn" type="button">Ultimate · 2P</button>
+    </div>
+
+    <div class="difficulty" id="difficultyRow" role="group" aria-label="AI difficulty" hidden>
+      <span class="diff-label">AI level:</span>
+      <button id="diffEasy" class="btn mode-btn diff-btn" type="button" data-diff="easy">Easy</button>
+      <button id="diffMedium" class="btn mode-btn diff-btn" type="button" data-diff="medium">Medium</button>
+      <button id="diffImpossible" class="btn mode-btn diff-btn" type="button" data-diff="impossible">Impossible</button>
     </div>
 
     <div class="score">
@@ -26,6 +35,8 @@
     <h2 id="status" aria-live="polite">Player X Turn</h2>
 
     <section class="board" id="board" aria-label="Tic Tac Toe board"></section>
+    <section class="ult-board" id="ultimateBoard" aria-label="Ultimate Tic Tac Toe board" hidden></section>
+    <p class="hint">Keyboard: Tab to a cell, or press 1–9 in Classic mode. Arrow keys move between cells.</p>
 
     <div class="actions">
       <button id="newRoundBtn" class="btn" type="button">New Round</button>
